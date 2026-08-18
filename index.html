@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luther QR Code Generator — Free QR Codes, Instantly</title>
+<meta name="description" content="Create and customize free QR codes in your browser. Change colors, add a logo, and control error correction so your code prints and scans reliably. No sign-up, no watermark.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">Luther<span class="brand-sub">QR</span></span>
+    </a>
+    <nav class="header-nav">
+      <a href="#generator">Generator</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>Generate custom QR codes, free and instantly</h1>
+      <p class="hero-sub">Pick a type, enter your details, customize the look, and download. Everything runs in your browser — nothing is uploaded anywhere.</p>
+    </div>
+  </section>
+
+  <section id="generator" class="generator-section">
+    <div class="container">
+      <div class="generator-card">
+
+        <div class="type-tabs" role="tablist" aria-label="QR code type">
+          <button class="type-tab is-active" data-type="url" role="tab" aria-selected="true">URL</button>
+          <button class="type-tab" data-type="text" role="tab" aria-selected="false">Text</button>
+          <button class="type-tab" data-type="email" role="tab" aria-selected="false">Email</button>
+          <button class="type-tab" data-type="phone" role="tab" aria-selected="false">Phone</button>
+          <button class="type-tab" data-type="sms" role="tab" aria-selected="false">SMS</button>
+          <button class="type-tab" data-type="wifi" role="tab" aria-selected="false">Wi-Fi</button>
+          <button class="type-tab" data-type="vcard" role="tab" aria-selected="false">Contact</button>
+        </div>
+
+        <div class="generator-body">
+          <div class="generator-inputs">
+
+            <div class="type-panel is-active" data-panel="url">
+              <label class="field-label" for="input-url">Website URL</label>
+              <input type="text" id="input-url" class="text-input" placeholder="Enter URL" value="">
+              <p class="field-hint">e.g. https://example.com</p>
+            </div>
+
+            <div class="type-panel" data-panel="text">
+              <label class="field-label" for="input-text">Plain text</label>
+              <textarea id="input-text" class="text-input" rows="4" placeholder="Enter any text"></textarea>
+            </div>
+
+            <div class="type-panel" data-panel="email">
+              <label class="field-label" for="input-email-to">Email address</label>
+              <input type="email" id="input-email-to" class="text-input" placeholder="name@example.com">
+              <label class="field-label" for="input-email-subject">Subject (optional)</label>
+              <input type="text" id="input-email-subject" class="text-input" placeholder="Subject">
+              <label class="field-label" for="input-email-body">Message (optional)</label>
+              <textarea id="input-email-body" class="text-input" rows="3" placeholder="Message"></textarea>
+            </div>
+
+            <div class="type-panel" data-panel="phone">
+              <label class="field-label" for="input-phone">Phone number</label>
+              <input type="tel" id="input-phone" class="text-input" placeholder="+1 555 555 5555">
+            </div>
+
+            <div class="type-panel" data-panel="sms">
+              <label class="field-label" for="input-sms-number">Phone number</label>
+              <input type="tel" id="input-sms-number" class="text-input" placeholder="+1 555 555 5555">
+              <label class="field-label" for="input-sms-message">Message (optional)</label>
+              <textarea id="input-sms-message" class="text-input" rows="3" placeholder="Message"></textarea>
+            </div>
+
+            <div class="type-panel" data-panel="wifi">
+              <label class="field-label" for="input-wifi-ssid">Network name (SSID)</label>
+              <input type="text" id="input-wifi-ssid" class="text-input" placeholder="My Wi-Fi">
+              <label class="field-label" for="input-wifi-password">Password</label>
+              <input type="text" id="input-wifi-password" class="text-input" placeholder="Password">
+              <label class="field-label" for="input-wifi-security">Security</label>
+              <select id="input-wifi-security" class="text-input">
+                <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (open network)</option>
+              </select>
+              <label class="checkbox-label"><input type="checkbox" id="input-wifi-hidden"> Hidden network</label>
+            </div>
+
+            <div class="type-panel" data-panel="vcard">
+              <label class="field-label" for="input-vcard-name">Full name</label>
+              <input type="text" id="input-vcard-name" class="text-input" placeholder="Jane Doe">
+              <label class="field-label" for="input-vcard-org">Organization (optional)</label>
+              <input type="text" id="input-vcard-org" class="text-input" placeholder="Company">
+              <label class="field-label" for="input-vcard-phone">Phone (optional)</label>
+              <input type="tel" id="input-vcard-phone" class="text-input" placeholder="+1 555 555 5555">
+              <label class="field-label" for="input-vcard-email">Email (optional)</label>
+              <input type="email" id="input-vcard-email" class="text-input" placeholder="name@example.com">
+              <label class="field-label" for="input-vcard-url">Website (optional)</label>
+              <input type="text" id="input-vcard-url" class="text-input" placeholder="https://example.com">
+            </div>
+
+            <div class="customize-panel">
+              <h3 class="panel-heading">Customize</h3>
+
+              <div class="customize-row">
+                <label class="field-label" for="input-fg-color">Code color</label>
+                <input type="color" id="input-fg-color" value="#1e1e1e">
+              </div>
+              <div class="customize-row">
+                <label class="field-label" for="input-bg-color">Background color</label>
+                <input type="color" id="input-bg-color" value="#ffffff">
+              </div>
+
+              <div class="customize-row">
+                <label class="field-label" for="input-style">Module style</label>
+                <select id="input-style" class="text-input">
+                  <option value="square" selected>Square</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="dots">Dots</option>
+                </select>
+              </div>
+
+              <div class="customize-row">
+                <label class="field-label" for="input-margin">Quiet zone (border)</label>
+                <input type="range" id="input-margin" min="0" max="8" value="4" step="1">
+                <span class="range-value" id="margin-value">4 modules</span>
+              </div>
+
+              <div class="customize-row">
+                <label class="field-label" for="input-ec">Error correction</label>
+                <select id="input-ec" class="text-input">
+                  <option value="L">L — smallest pattern, ~7% recovery</option>
+                  <option value="M" selected>M — balanced, ~15% recovery</option>
+                  <option value="Q">Q — sturdier, ~25% recovery</option>
+                  <option value="H">H — most robust, ~30% recovery, required for logo</option>
+                </select>
+                <p class="field-hint" id="ec-hint">Lower levels produce a simpler, less dense pattern — best when you need to print very small. Higher levels survive dirt, glare, and damage better, and are required if you add a logo.</p>
+              </div>
+
+              <div class="customize-row">
+                <label class="field-label" for="input-logo">Center logo (optional)</label>
+                <input type="file" id="input-logo" accept="image/*">
+                <button type="button" id="remove-logo" class="link-button" hidden>Remove logo</button>
+                <p class="field-hint" id="logo-hint">Adding a logo automatically switches error correction to H so the code still scans.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="generator-preview">
+            <div class="preview-frame">
+              <canvas id="qr-canvas" width="512" height="512"></canvas>
+            </div>
+            <div class="preview-actions">
+              <select id="input-size" class="text-input">
+                <option value="256">256 × 256 px</option>
+                <option value="512" selected>512 × 512 px</option>
+                <option value="1024">1024 × 1024 px</option>
+                <option value="2048">2048 × 2048 px</option>
+              </select>
+              <div class="download-row">
+                <button type="button" id="download-png" class="btn btn-primary">Download PNG</button>
+                <button type="button" id="download-svg" class="btn btn-secondary">Download SVG</button>
+              </div>
+              <p class="field-hint" id="capacity-hint"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="how-section">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <span class="how-step-number">1</span>
+          <h3>Choose a type</h3>
+          <p>URL, plain text, email, phone, SMS, Wi-Fi, or a contact card.</p>
+        </div>
+        <div class="how-step">
+          <span class="how-step-number">2</span>
+          <h3>Customize it</h3>
+          <p>Set colors, module style, quiet zone, error correction, and an optional logo. The preview updates live.</p>
+        </div>
+        <div class="how-step">
+          <span class="how-step-number">3</span>
+          <h3>Download</h3>
+          <p>Save as PNG for quick use or SVG for crisp printing at any size.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Luther QR Code Generator — runs entirely in your browser. No accounts, no tracking, no watermark.</p>
+    <p class="footer-credit">QR encoding by <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a> (MIT license).</p>
+  </div>
+</footer>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/qrcode-utf8.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
